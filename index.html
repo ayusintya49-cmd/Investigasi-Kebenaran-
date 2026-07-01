@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektif Literasi: Fakta, Opini & Asumsi</title>
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --warning: #F1C40F;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #EBF2FA;
+            color: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            background: var(--light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .story-box {
+            background: #F0F4F8;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 4px 8px 8px 4px;
+            margin-bottom: 25px;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .quote {
+            font-style: italic;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: block;
+            border: 1px solid #D1D5DB;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 14px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: var(--dark);
+        }
+
+        .btn:hover:not([disabled]) {
+            background: #EDF2F7;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .feedback.correct {
+            background-color: #D4EDDA;
+            color: #155724;
+            border: 1px solid #C3E6CB;
+        }
+
+        .feedback.wrong {
+            background-color: #F8D7DA;
+            color: #721C24;
+            border: 1px solid #F5C6CB;
+        }
+
+        .next-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+            font-size: 16px;
+        }
+
+        .next-btn:hover {
+            background: #357ABD;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .result-score {
+            font-size: 48px;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: var(--warning);
+            color: #000;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        
+        <!-- SCREEN 1: START -->
+        <div id="start-screen" class="screen active">
+            <h1>🕵️‍♂️ Detektif Literasi (Edisi 5 Misi)</h1>
+            <p style="margin: 15px 0; color: #64748B;">Misi Investigasi Teks Rekon Faktuan: Misteri Hutan Lindung</p>
+            <div class="story-box" style="border-left-color: var(--warning)">
+                <strong>Briefing Misi Baru:</strong><br>
+                Desa Rimba sedang gempar karena hewan ternak warga hilang misterius. Berbagai rumor beredar dari "alien" hingga "harimau siluman". Tugasmu sebagai Detektif Informasi adalah memeriksa laporan saksi mata dan memisahkan mana <strong>Fakta</strong>, <strong>Opini</strong>, dan <strong>Asumsi</strong> agar warga tidak panik oleh hoax! Ada 5 misi yang harus kamu selesaikan.
+            </div>
+            <button class="next-btn" style="display: inline-block;" onclick="startGame()">Mulai Investigasi</button>
+        </div>
+
+        <!-- SCREEN 2: GAMEPLAY -->
+        <div id="game-screen" class="screen">
+            <div class="status-bar">
+                <span id="question-number">Misi 1 dari 5</span>
+                <span id="score-display">Skor: 0</span>
+            </div>
+            
+            <div class="story-box">
+                <span class="badge" id="source-badge">Saksi Mata</span>
+                <p id="story-text">Memuat cerita...</p>
+                <div class="quote" id="target-quote">"Memuat pernyataan..."</div>
+            </div>
+
+            <p style="text-align: left; margin-bottom: 10px; font-weight: bold; color: #64748B;">Analisis pernyataan di atas, kalimat tersebut adalah...</p>
+            <div class="options-container" id="options-box">
+                <!-- Tombol pilihan akan digenerate otomatis lewat JS -->
+            </div>
+
+            <div class="feedback" id="feedback-box">
+                Kesalahan/Kebenaran teks.
+            </div>
+
+            <button class="next-btn" id="next-button" onclick="nextQuestion()">Misi Selanjutnya ➡️</button>
+        </div>
+
+        <!-- SCREEN 3: RESULT -->
+        <div id="result-screen" class="screen">
+            <h1>Kasus Selesai! 📂</h1>
+            <p style="margin-top: 10px;">Kamu telah menyelesaikan analisis rekon faktuan.</p>
+            <div class="result-score" id="final-score">0</div>
+            <p id="evaluation-text" style="margin-bottom: 25px; font-weight: 500;"></p>
+            <button class="next-btn" style="display: inline-block;" onclick="resetGame()">Main Lagi 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Database Misi/Soal Game (Sekarang ada 5 Soal)
+        const questions = [
+            {
+                source: "Laporan Pak Kades",
+                story: "Kamu menemui Kepala Desa untuk meminta data awal kehilangan. Beliau memberikan catatan resminya:",
+                quote: "“Kemarin sore, tepat pukul 17.00, ada dua ekor sapi milik Pak Budi yang hilang dari kandangnya. Menurut saya, hutan di belakang desa kita ini memang angker dan membawa sial.”",
+                options: [
+                    { text: "Pernyataan di atas sepenuhnya FAKTA karena bersumber dari Kepala Desa.", isCorrect: false, desc: "Salah! Jabatan seseorang tidak membuat sebuah sentimen pribadi otomatis menjadi fakta." },
+                    { text: "“Sapi hilang pukul 17.00” adalah FAKTA, sedangkan “hutan membawa sial” adalah OPINI.", isCorrect: true, desc: "Tepat sekali! Kehilangan sapi memiliki data waktu dan objek yang jelas (Fakta), sedangkan hutan membawa sial adalah penilaian emosional pribadi Pak Kades (Opini)." },
+                    { text: "“Hutan membawa sial” adalah ASUMSI karena perlu dibuktikan dengan ritual.", isCorrect: false, desc: "Kurang tepat. Itu lebih ke arah Opini karena menggambarkan perasaan atau pandangan subjektif terhadap sesuatu." }
+                ]
+            },
+            {
+                source: "Kesaksian Ronda Malam",
+                story: "Kamu mewawancarai Pak Toto yang berjaga di pos ronda pada malam kejadian.",
+                quote: "“Saya tidak lihat sapinya diambil, tapi malam itu saya mendengar suara ranting patah yang keras sekali dari arah hutan. Karena suaranya besar, itu pasti suara monster pohon yang sedang kelaparan!”",
+                options: [
+                    { text: "Kalimat “itu pasti suara monster...” adalah ASUMSI.", isCorrect: true, desc: "Luar biasa! Pak Toto mengambil satu data benar (suara ranting patah) lalu melompat ke kesimpulan tanpa bukti nyata (monster kelaparan). Ini adalah bentuk Asumsi." },
+                    { text: "Pernyataan Pak Toto adalah FAKTA karena dia mendengar suaranya langsung.", isCorrect: false, desc: "Salah. Suara ranting patahnya mungkin fakta, tetapi klaim tentang 'monster pohon' adalah dugaan tanpa dasar." },
+                    { text: "Klaim tentang monster adalah OPINI karena Pak Toto menyukai cerita fiksi.", isCorrect: false, desc: "Kurang pas. Opini adalah penilaian, sedangkan mengira-ngira penyebab suatu kejadian tanpa bukti kuat disebut Asumsi." }
+                ]
+            },
+            {
+                source: "Analisis Ahli Hewan",
+                story: "Kamu mengundang ahli zoologi untuk memeriksa jejak fisik di sekitar tempat kejadian perkara.",
+                quote: "“Ditemukan cetakan kaki berdiameter 15 cm dengan empat bekas cakar di lumpur, serta helai bulu oranye bergaris hitam. Kemungkinan besar ini adalah jejak Harimau Sumatera.”",
+                options: [
+                    { text: "Kalimat “Kemungkinan besar...” adalah OPINI dari ahli hewan.", isCorrect: false, desc: "Salah. Ahli tersebut tidak sedang mengungkapkan perasaan pribadinya." },
+                    { text: "Seluruh kalimat di atas adalah FAKTA mutlak.", isCorrect: false, desc: "Belum tepat. Data fisik (jejak dan bulu) adalah fakta, namun kesimpulan akhirnya masih berupa perkiraan ilmiah." },
+                    { text: "Kalimat terakhir adalah ASUMSI BERDASARKAN BUKTI (Hipotesis), karena ditarik dari data ilmiah ilmiah.", isCorrect: true, desc: "Benar! Ini adalah asumsi logis/hipotesis. Meskipun harimaunya belum terlihat langsung, kesimpulan diambil berdasarkan bukti fisik yang terukur." }
+                ]
+            },
+            {
+                source: "Wawancara Pemilik Ternak",
+                story: "Kamu mendatangi Pak Budi, pemilik sapi yang hilang, untuk mendengar keluhannya.",
+                quote: "“Sapi saya yang hilang itu adalah sapi terbaik di kecamatan ini. Harganya mahal sekali dan tidak ada sapi lain yang seindah itu di desa kita.”",
+                options: [
+                    { text: "Kalimat di atas adalah FAKTA karena Pak Budi yang membeli sapi tersebut.", isCorrect: false, desc: "Salah. Kata-kata seperti 'terbaik', 'mahal sekali', dan 'seindah itu' bersifat sangat subjektif." },
+                    { text: "Kalimat di atas adalah OPINI karena berisi penilaian pribadi yang penuh emosi.", isCorrect: true, desc: "Hebat! Pujian seperti 'terbaik' atau 'seindah itu' adalah Opini. Standar keindahan setiap orang berbeda dan tidak bisa diukur secara objektif tanpa kriteria lomba resmi." },
+                    { text: "Kalimat di atas adalah ASUMSI karena Pak Budi belum mengecek semua sapi di desa lain.", isCorrect: false, desc: "Kurang tepat. Ini lebih ke ekspresi emosional atau penilaian pribadi (Opini) pemiliknya, bukan tebakan sebuah peristiwa." }
+                ]
+            },
+            {
+                source: "Informasi dari Pemburu Tua",
+                story: "Seorang pemburu tua yang tinggal di dekat perbatasan hutan ikut memberikan suaranya.",
+                quote: "“Dua hari lalu saya melihat ada orang asing bermata sipit berkeliaran di dekat kandang Pak Budi membawa tali besar. Pasti dia jaringan pencuri ternak yang menyamar!”",
+                options: [
+                    { text: "Kalimat “Pasti dia jaringan pencuri...” adalah ASUMSI.", isCorrect: true, desc: "Tepat sekali! Menuduh seseorang sebagai pencuri hanya karena membawa tali dan memiliki ciri fisik tertentu adalah Asumsi (atau prasangka) berbahaya tanpa bukti hukum." },
+                    { text: "Melihat orang asing membawa tali besar adalah sebuah OPINI.", isCorrect: false, desc: "Salah. Kejadian melihat orang membawa tali adalah Fakta (aktivitas yang tertangkap mata), namun tuduhannya yang bermasalah." },
+                    { text: "Seluruh pernyataan pemburu adalah FAKTA karena dia punya pengalaman berburu.", isCorrect: false, desc: "Salah besar! Pengalaman tidak membuat tuduhan tanpa bukti berubah menjadi fakta sejarah yang valid." }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            showScreen('game-screen');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('question-number').innerText = `Misi ${currentQuestionIndex + 1} dari ${questions.length}`;
+            document.getElementById('score-display').innerText = `Skor: ${score}`;
+            document.getElementById('source-badge').innerText = q.source;
+            document.getElementById('story-text').innerText = q.story;
+            document.getElementById('target-quote').innerText = q.quote;
+            
+            // Reset UI feedback & tombol next
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.style.display = 'none';
+            feedbackBox.className = 'feedback';
+            document.getElementById('next-button').style.display = 'none';
+
+            // Generate Opsi Jawaban
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const button = document.createElement('button');
+                button.className = 'btn';
+                button.innerText = opt.text;
+                button.onclick = () => selectOption(index, button);
+                optionsBox.appendChild(button);
+            });
+        }
+
+        function selectOption(index, selectedBtn) {
+            const q = questions[currentQuestionIndex];
+            const opt = q.options[index];
+            const feedbackBox = document.getElementById('feedback-box');
+            
+            // Matikan semua tombol opsi agar tidak bisa klik dua kali
+            document.querySelectorAll('#options-box .btn').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+            });
+
+            selectedBtn.style.opacity = '1';
+
+            if (opt.isCorrect) {
+                score += 100;
+                selectedBtn.style.borderColor = 'var(--success)';
+                selectedBtn.style.backgroundColor = '#E8F8F0';
+                feedbackBox.className = 'feedback correct';
+                feedbackBox.innerHTML = `<strong>Benar!</strong> ${opt.desc}`;
+            } else {
+                selectedBtn.style.borderColor = 'var(--danger)';
+                selectedBtn.style.backgroundColor = '#FCE8E6';
+                feedbackBox.className = 'feedback wrong';
+                feedbackBox.innerHTML = `<strong>Kurang Tepat!</strong> ${opt.desc}`;
+            }
+
+            document.getElementById('score-display').innerText = `Skor: ${score}`;
+            feedbackBox.style.display = 'block';
+            document.getElementById('next-button').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            showScreen('result-screen');
+            document.getElementById('final-score').innerText = score;
+            
+            let evalText = "";
+            const maxScore = questions.length * 100;
+
+            if (score === maxScore) {
+                evalText = "🏆 Spektakuler! Kamu adalah Master Detektif Informasi. Kamu bisa membedakan fakta objektif dari opini subjektif dan asumsi prasangka dengan sangat tajam!";
+            } else if (score >= maxScore / 2) {
+                evalText = "👍 Kerja Bagus! Kamu sudah bisa membedakan sebagian besar teks rekon faktuan, tapi hati-hati dengan opini terselubung dan asumsi yang menjebak.";
+            } else {
+                evalText = "🕵️‍♂️ Perlu Latihan Lagi. Ingat, fakta harus punya bukti fisik yang jelas, opini adalah penilaian/perasaan orang, dan asumsi adalah tebakan tanpa dasar hukum atau data!";
+            }
+            document.getElementById('evaluation-text').innerText = evalText;
+        }
+
+        function resetGame() {
+            showScreen('start-screen');
+        }
+    </script>
+</body>
+</html>
